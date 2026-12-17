@@ -53,7 +53,7 @@
   const EXPERIENCES = [
     {
       role: 'Software Engineer Intern',
-      company: 'Rivolta Solusi Teknologi • Nov 2025 - Jan 2025',
+      company: 'Rivolta Solusi Teknologi • Nov 2025 - Jan 2026',
       logo: './assets/logos/rivolta.png',
       details:
         `• Contributed to the development of a e-grocery app application. Helped in building backend services using Go and admin panel using React\n• Applied Agile methodology within the team to manage tasks, track progress, and deliver features iteratively across development sprints`
