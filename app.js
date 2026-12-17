@@ -299,7 +299,6 @@ Node.js (Express.js)\n• Collaborated with a cross-functional development team 
       icon: '🌧️',
       shortLabel: 'Cyber Rain',
       name: 'Cyber Neon Rain',
-      sub: 'Kota neon futuristik & hujan',
       desc: 'Kota metropolitan neon futuristik dengan hujan cahaya & jalanan siber'
     },
     {
@@ -307,7 +306,6 @@ Node.js (Express.js)\n• Collaborated with a cross-functional development team 
       icon: '🎄',
       shortLabel: 'Christmas',
       name: 'Christmas Winter',
-      sub: 'Desa salju, pohon Natal & aurora',
       desc: 'Desa musim dingin bersalju, lampu pohon Natal berkelip, kabin hangat & salju turun'
     },
     {
@@ -315,7 +313,6 @@ Node.js (Express.js)\n• Collaborated with a cross-functional development team 
       icon: '🌸',
       shortLabel: 'Sakura',
       name: 'Sakura Moonlight',
-      sub: 'Gunung Fuji, lentera & bunga sakura',
       desc: 'Danau malam Gunung Fuji dengan gerbang Torii, lentera terapung & kelopak sakura'
     },
     {
@@ -323,7 +320,6 @@ Node.js (Express.js)\n• Collaborated with a cross-functional development team 
       icon: '🪐',
       shortLabel: 'Deep Space',
       name: 'Deep Space Nebula',
-      sub: 'Planet bercincin, nebula & meteor',
       desc: 'Planet bercincin raksasa, awan nebula kosmik, asteroid melayang & hujan meteor'
     },
     {
@@ -331,7 +327,6 @@ Node.js (Express.js)\n• Collaborated with a cross-functional development team 
       icon: '🌴',
       shortLabel: 'Sunset Beach',
       name: 'Tropical Sunset',
-      sub: 'Pantai senja retro & pohon kelapa',
       desc: 'Matahari senja retro di atas ombak laut berkilau dengan siluet pulau & pohon kelapa'
     }
   ];
@@ -661,8 +656,7 @@ Node.js (Express.js)\n• Collaborated with a cross-functional development team 
         el(
           'div',
           { className: 'theme-option-meta' },
-          el('span', { className: 'theme-option-name' }, th.shortLabel),
-          el('span', { className: 'theme-option-sub' }, th.sub)
+          el('span', { className: 'theme-option-name' }, th.shortLabel)
         )
       ),
       el('span', { className: 'theme-option-check' })
