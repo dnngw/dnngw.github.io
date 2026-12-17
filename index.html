@@ -1,14 +1,146 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Hi, I'm Danang</title>
+    <meta
+      name="description"
+    />
 
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Danang Wijayanto</title>
-</head>
+    <meta property="og:title" />
+    <meta
+      property="og:description"
+      content="Eksplorasi portfolio melalui 3D Floating Hologram Ring & Laser Scanner HUD dengan kontrol tombol Arrow."
+    />
+    <meta property="og:type" content="website" />
 
-<body>
-  <p style="text-align: center;">Maintenance</p>
-</body>
+    <!-- Pixel Shiba Inu Favicon (versioned to bypass browser cache) -->
+    <link rel="icon" href="./favicon.ico?v=3" sizes="any" />
+    <link rel="icon" type="image/svg+xml" href="./assets/favicon.svg?v=3" />
+    <link rel="apple-touch-icon" href="./assets/favicon-180.png?v=3" />
 
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@600;700&display=swap"
+      rel="stylesheet"
+    />
+
+    <link rel="stylesheet" href="./style.css" />
+  </head>
+  <body class="visor-standby" data-theme="cyber">
+    <canvas id="world-canvas"></canvas>
+
+    <!-- 2D Pixel Art & Sprite Characters Layer (Active Only in Home / Non-Visor Mode) -->
+    <canvas id="pixel-chars-canvas" aria-hidden="true"></canvas>
+
+    <!-- Pure HTML/CSS/JS Visor HUD Root -->
+    <div id="root">
+      <!-- Curved Visor Optical Scanline & Frame Overlays -->
+      <div class="visor-optics-overlay"></div>
+      <div class="visor-curved-rim"></div>
+      <div class="visor-corner tl"></div>
+      <div class="visor-corner tr"></div>
+      <div class="visor-corner bl"></div>
+      <div class="visor-corner br"></div>
+
+      <!-- Top Visor HUD Bar (Identity + Visor Controls) -->
+      <header class="hud-top-bar">
+        <div class="hud-top-left">
+          <div class="hud-brand-card">
+            <span class="holo-core-dot"></span>
+            <div class="brand-meta">
+              <span class="brand-name">Danang Wijayanto</span>
+              <span class="brand-sub">AVAILABLE FOR HIRE</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="hud-top-right">
+          <button type="button" class="hud-btn" id="visor-toggle-btn">
+            <span id="visor-toggle-icon">💠</span>
+            <span class="btn-label-desktop" id="visor-toggle-label">Open Portfolio</span>
+          </button>
+          <button type="button" class="hud-btn" id="sfx-toggle-btn">
+            <span id="sfx-toggle-icon">🔊</span>
+            <span class="btn-label-desktop" id="sfx-toggle-label">SFX ON</span>
+          </button>
+          <div class="hud-theme-dropdown" id="hud-theme-dropdown">
+            <button
+              type="button"
+              class="hud-btn"
+              id="theme-picker-btn"
+              aria-haspopup="listbox"
+              aria-expanded="false"
+              title="Pilih Tema Background"
+            >
+              <span id="theme-picker-icon">🌧️</span>
+              <span class="btn-label-desktop" id="theme-picker-label">Theme</span>
+              <span class="hud-btn-caret" aria-hidden="true">▾</span>
+            </button>
+            <div class="hud-theme-menu" id="hud-theme-menu" role="listbox" hidden></div>
+          </div>
+        </div>
+      </header>
+
+      <!-- Side Visor Telemetry Readouts -->
+      <aside class="visor-telemetry-left" id="visor-telemetry-left">
+        <div class="telemetry-block">
+          <div class="telemetry-val" id="telemetry-locked-val">01 / 05 • About Me</div>
+        </div>
+      </aside>
+
+      <aside class="visor-telemetry-right" id="visor-telemetry-right">
+        <div class="telemetry-block">
+          <div class="orbit-node-dots" id="orbit-node-dots"></div>
+        </div>
+      </aside>
+
+      <!-- Center Stage: Hero Visor Header + 3D Floating Hologram Ring (Zero Hands!) -->
+      <main class="visor-main-stage" id="visor-main-stage">
+        <div class="visor-hero-header" id="visor-hero-header">
+          <div class="visor-kicker">
+            <span class="kicker-mark" aria-hidden="true"></span>
+            <span>PORTOFOLIO</span>
+          </div>
+        </div>
+
+        <!-- 3D Coverflow Stage + Soft Floor Glow -->
+        <div class="holo-3d-scene" id="holo-3d-scene">
+          <div class="holo-emitter-floor"></div>
+          <div class="holo-projection-cone"></div>
+
+          <!-- 3D Coverflow Card Pivot -->
+          <div class="holo-ring-pivot" id="holo-ring-pivot"></div>
+        </div>
+      </main>
+
+      <!-- Bottom Holographic Arrow Control Console (Flashes on Keyboard Arrow Press + Clickable) -->
+      <nav class="holo-control-dock" id="holo-control-dock" aria-label="Hologram Arrow Controls">
+        <div class="dock-status-info">
+          <span class="dock-mode-tag" id="dock-mode-tag">01 / 05 • ABOUT ME</span>
+        </div>
+
+        <div class="holo-arrow-cluster">
+          <button type="button" class="arrow-key-btn" data-arrow-btn="LEFT" title="Arrow Left">◀</button>
+          <button type="button" class="arrow-key-btn" data-arrow-btn="UP" title="Arrow Up">▲</button>
+          <button type="button" class="arrow-key-btn" data-arrow-btn="DOWN" title="Arrow Down">▼</button>
+          <button type="button" class="arrow-key-btn" data-arrow-btn="RIGHT" title="Arrow Right">▶</button>
+        </div>
+
+        <div class="dock-action-btns">
+          <button type="button" class="dock-cmd-btn primary-cmd" id="dock-enter-btn">ENTER ↵</button>
+          <button type="button" class="dock-cmd-btn" id="dock-back-btn">ESC</button>
+        </div>
+      </nav>
+    </div>
+
+    <!-- Pure Vanilla JS Static Modules (Zero Frameworks / Zero Build Step / Zero Backend) -->
+    <script src="./sound.js"></script>
+    <script src="./canvas-world.js"></script>
+    <script src="./pixel-sprites.js"></script>
+    <script src="./app.js?v=2"></script>
+  </body>
 </html>
